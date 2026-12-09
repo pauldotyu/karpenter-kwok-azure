@@ -1,0 +1,16 @@
+# Workload profiles for kwok bin-packing simulation.
+# Each entry becomes a Deployment of pause pods carrying the given requests.
+# cpu/memory are per-pod resource requests.
+workloads:
+  - name: api
+    replicas: 3
+    cpu: 500m
+    memory: 512Mi
+  - name: worker
+    replicas: 10
+    cpu: "1"
+    memory: 2Gi
+  - name: cache
+    replicas: 2
+    cpu: 2
+    memory: 8Gi
