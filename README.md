@@ -37,6 +37,17 @@ The harness takes a workload profile (names, replica counts, per-pod CPU and mem
 - The GitHub CLI, signed in with `gh auth login`. The steps below use it to authenticate to GitHub Container Registry (GHCR).
 - A container registry for the Karpenter controller image. The steps use GHCR; swap in your own registry if you prefer.
 
+## Running in a devcontainer or Codespace
+
+If you would rather not install the toolchain by hand, open this repo in a devcontainer (VS Code, Cursor, or any Dev Containers-compatible editor) or a GitHub Codespace. The `.devcontainer/` config installs the tools (kubectl, helm, go, Azure CLI, gh, python) and runs `.devcontainer/setup.sh` on first start. The script creates a kind cluster named `karpenter-kwok-azure`, the same one step 0 asks for, installs `ko`, and builds a `.venv` with pytest.
+
+- Codespace: **Code → Codespaces → Create codespace on main**. `gh` is already authenticated there; run `az login` when step 5 needs it.
+- VS Code: install the Dev Containers extension, then **Dev Containers: Reopen in Container**. Run `gh auth login` once before step 1.
+
+From there, follow steps 1-7 as written. `kubectl` already points at the kind cluster, so the only thing you skip in step 0 is `kind create cluster`. Run the tests with `.venv/bin/pytest`; the venv is not activated in new shells. The setup script is idempotent, so re-run `.devcontainer/setup.sh` after a container rebuild.
+
+Two notes: the container runs kind through Docker-in-Docker, which GitHub Codespaces and local Docker Desktop both support. The kind cluster plus the two controllers are light, so a default Codespace machine should handle them, but I have not benchmarked it.
+
 ## Step 0: Sign in, clone this repo, and create a cluster
 
 ```bash
